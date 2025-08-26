@@ -1,12 +1,46 @@
-import { useState } from 'react';
-import { Search, ShoppingCart, User, Menu, X } from 'lucide-react';
-import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Badge } from '@/components/ui/badge';
+import { Search, ShoppingCart, User, Menu, X, LogOut } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Badge } from "@/components/ui/badge";
+import { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { useAuth } from "@/hooks/useAuth";
+import { supabase } from "@/integrations/supabase/client";
+import { useToast } from "@/hooks/use-toast";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [cartCount] = useState(3);
+  const { user, loading } = useAuth();
+  const navigate = useNavigate();
+  const { toast } = useToast();
+
+  const handleSignOut = async () => {
+    try {
+      const { error } = await supabase.auth.signOut();
+      if (error) throw error;
+      
+      toast({
+        title: "Signed out",
+        description: "You have been successfully signed out.",
+      });
+      
+      navigate("/");
+    } catch (error: any) {
+      toast({
+        title: "Sign out failed",
+        description: error.message,
+        variant: "destructive",
+      });
+    }
+  };
 
   const categories = [
     'New Arrivals',
@@ -35,10 +69,12 @@ const Header = () => {
       <div className="container mx-auto px-4 h-16 flex items-center justify-between">
         {/* Logo */}
         <div className="flex items-center gap-2">
-          <div className="text-2xl font-racing font-bold text-gradient">
-            WHEELIE
-          </div>
-          <div className="text-sm font-medium text-muted-foreground">STORE</div>
+          <Link to="/" className="flex items-center gap-2">
+            <div className="text-2xl font-racing font-bold text-gradient">
+              WHEELIE
+            </div>
+            <div className="text-sm font-medium text-muted-foreground">STORE</div>
+          </Link>
         </div>
 
         {/* Search Bar - Desktop */}
@@ -61,10 +97,39 @@ const Header = () => {
         {/* Right Actions */}
         <div className="flex items-center gap-4">
           {/* Account */}
-          <Button variant="ghost" size="sm" className="hidden md:flex items-center gap-2">
-            <User className="h-4 w-4" />
-            <span>Account</span>
-          </Button>
+          {!loading && (
+            user ? (
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button variant="ghost" size="sm" className="hidden md:flex items-center gap-2">
+                    <User className="h-4 w-4" />
+                    <span>Account</span>
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end" className="w-56">
+                  <DropdownMenuItem onClick={() => navigate("/account")}>
+                    <User className="mr-2 h-4 w-4" />
+                    My Account
+                  </DropdownMenuItem>
+                  <DropdownMenuSeparator />
+                  <DropdownMenuItem onClick={handleSignOut}>
+                    <LogOut className="mr-2 h-4 w-4" />
+                    Sign Out
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+            ) : (
+              <Button 
+                variant="ghost" 
+                size="sm"
+                onClick={() => navigate("/auth")}
+                className="hidden md:flex items-center gap-2"
+              >
+                <User className="h-4 w-4" />
+                <span>Sign In</span>
+              </Button>
+            )
+          )}
 
           {/* Cart */}
           <Button variant="ghost" size="sm" className="relative">
@@ -122,10 +187,25 @@ const Header = () => {
 
             {/* Mobile Navigation */}
             <nav className="space-y-2">
-              <Button variant="ghost" className="w-full justify-start">
-                <User className="h-4 w-4 mr-2" />
-                Account
-              </Button>
+              {!loading && (
+                user ? (
+                  <>
+                    <Button variant="ghost" className="w-full justify-start" onClick={() => navigate("/account")}>
+                      <User className="h-4 w-4 mr-2" />
+                      My Account
+                    </Button>
+                    <Button variant="ghost" className="w-full justify-start" onClick={handleSignOut}>
+                      <LogOut className="h-4 w-4 mr-2" />
+                      Sign Out
+                    </Button>
+                  </>
+                ) : (
+                  <Button variant="ghost" className="w-full justify-start" onClick={() => navigate("/auth")}>
+                    <User className="h-4 w-4 mr-2" />
+                    Sign In
+                  </Button>
+                )
+              )}
               {categories.map((category) => (
                 <button
                   key={category}
