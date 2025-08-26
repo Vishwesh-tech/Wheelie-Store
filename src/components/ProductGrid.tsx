@@ -1,0 +1,125 @@
+import ProductCard from './ProductCard';
+import { Button } from '@/components/ui/button';
+import { ArrowRight } from 'lucide-react';
+import ferrariImage from '@/assets/product-ferrari.jpg';
+import lamboImage from '@/assets/product-lambo.jpg';
+import mclarenImage from '@/assets/product-mclaren.jpg';
+
+const ProductGrid = () => {
+  // Mock product data
+  const products = [
+    {
+      id: 1,
+      name: 'Ferrari F40 Racing Edition',
+      price: 24.99,
+      originalPrice: 29.99,
+      image: ferrariImage,
+      rating: 4.8,
+      reviewCount: 127,
+      isLimited: true,
+      isNew: false,
+      category: 'Sports Cars'
+    },
+    {
+      id: 2,
+      name: 'Lamborghini Countach Classic',
+      price: 19.99,
+      image: lamboImage,
+      rating: 4.6,
+      reviewCount: 89,
+      isLimited: false,
+      isNew: true,
+      category: 'Classic Cars'
+    },
+    {
+      id: 3,
+      name: 'McLaren Speedtail Carbon',
+      price: 34.99,
+      originalPrice: 39.99,
+      image: mclarenImage,
+      rating: 4.9,
+      reviewCount: 203,
+      isLimited: true,
+      isNew: true,
+      category: 'Limited Edition'
+    },
+    {
+      id: 4,
+      name: 'Ferrari F40 Racing Edition',
+      price: 24.99,
+      originalPrice: 29.99,
+      image: ferrariImage,
+      rating: 4.8,
+      reviewCount: 127,
+      isLimited: false,
+      isNew: false,
+      category: 'Sports Cars'
+    },
+    {
+      id: 5,
+      name: 'Lamborghini Countach Classic',
+      price: 19.99,
+      image: lamboImage,
+      rating: 4.6,
+      reviewCount: 89,
+      isLimited: false,
+      isNew: false,
+      category: 'Classic Cars'
+    },
+    {
+      id: 6,
+      name: 'McLaren Speedtail Carbon',
+      price: 34.99,
+      image: mclarenImage,
+      rating: 4.9,
+      reviewCount: 203,
+      isLimited: true,
+      isNew: false,
+      category: 'Limited Edition'
+    }
+  ];
+
+  return (
+    <section className="py-16">
+      <div className="container mx-auto px-4">
+        {/* Section Header */}
+        <div className="flex flex-col md:flex-row md:items-center md:justify-between mb-12">
+          <div>
+            <h2 className="text-4xl md:text-5xl font-racing font-bold text-gradient mb-4">
+              Hot Deals
+            </h2>
+            <p className="text-lg text-muted-foreground">
+              Limited time offers on premium Hot Wheels models
+            </p>
+          </div>
+          <Button variant="outline" size="lg" className="mt-4 md:mt-0 hover:btn-speed transition-all duration-300">
+            View All Products
+            <ArrowRight className="ml-2 h-5 w-5" />
+          </Button>
+        </div>
+
+        {/* Products Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+          {products.map((product, index) => (
+            <div 
+              key={product.id}
+              className="animate-slide-up"
+              style={{ animationDelay: `${index * 0.1}s` }}
+            >
+              <ProductCard {...product} />
+            </div>
+          ))}
+        </div>
+
+        {/* Load More */}
+        <div className="text-center mt-12">
+          <Button size="lg" className="btn-electric px-8">
+            Load More Products
+          </Button>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default ProductGrid;
