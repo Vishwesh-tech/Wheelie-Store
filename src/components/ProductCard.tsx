@@ -3,6 +3,8 @@ import { Heart, ShoppingCart, Star, Eye } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
+import { useCart } from '@/contexts/CartContext';
+import { useToast } from '@/hooks/use-toast';
 
 interface ProductCardProps {
   id: number;
@@ -15,6 +17,7 @@ interface ProductCardProps {
   isLimited?: boolean;
   isNew?: boolean;
   category: string;
+  onOpenModal?: (product: ProductCardProps) => void;
 }
 
 const ProductCard = ({ 
@@ -27,10 +30,46 @@ const ProductCard = ({
   reviewCount, 
   isLimited, 
   isNew,
-  category 
+  category,
+  onOpenModal
 }: ProductCardProps) => {
   const [isWishlisted, setIsWishlisted] = useState(false);
   const [isHovered, setIsHovered] = useState(false);
+  const { addToCart } = useCart();
+  const { toast } = useToast();
+
+  const handleAddToCart = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    addToCart({
+      id,
+      name,
+      price,
+      originalPrice,
+      image,
+      category
+    });
+    toast({
+      title: "Added to cart",
+      description: `${name} added to your cart.`,
+    });
+  };
+
+  const handleCardClick = () => {
+    if (onOpenModal) {
+      onOpenModal({
+        id,
+        name,
+        price,
+        originalPrice,
+        image,
+        rating,
+        reviewCount,
+        isLimited,
+        isNew,
+        category
+      });
+    }
+  };
 
   const discount = originalPrice ? Math.round(((originalPrice - price) / originalPrice) * 100) : 0;
 
@@ -39,6 +78,7 @@ const ProductCard = ({
       className="group card-hover cursor-pointer border-0 shadow-md overflow-hidden bg-card"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
+      onClick={handleCardClick}
     >
       <CardContent className="p-0">
         {/* Image Container */}
@@ -87,6 +127,10 @@ const ProductCard = ({
               size="sm"
               variant="secondary"
               className="h-8 w-8 p-0 bg-background/90 backdrop-blur hover:bg-background"
+              onClick={(e) => {
+                e.stopPropagation();
+                handleCardClick();
+              }}
             >
               <Eye className="h-4 w-4 text-muted-foreground" />
             </Button>
@@ -96,7 +140,7 @@ const ProductCard = ({
           <div className={`absolute bottom-3 left-3 right-3 transition-all duration-300 ${isHovered ? 'translate-y-0 opacity-100' : 'translate-y-2 opacity-0'}`}>
             <Button 
               className="w-full btn-speed text-sm h-9"
-              onClick={(e) => e.stopPropagation()}
+              onClick={handleAddToCart}
             >
               <ShoppingCart className="mr-2 h-4 w-4" />
               Quick Add

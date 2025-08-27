@@ -1,4 +1,6 @@
+import { useState } from 'react';
 import ProductCard from './ProductCard';
+import ProductModal from './ProductModal';
 import { Button } from '@/components/ui/button';
 import { ArrowRight } from 'lucide-react';
 import ferrariImage from '@/assets/product-ferrari.jpg';
@@ -6,6 +8,19 @@ import lamboImage from '@/assets/product-lambo.jpg';
 import mclarenImage from '@/assets/product-mclaren.jpg';
 
 const ProductGrid = () => {
+  const [selectedProduct, setSelectedProduct] = useState<any>(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
+  const handleOpenModal = (product: any) => {
+    setSelectedProduct(product);
+    setIsModalOpen(true);
+  };
+
+  const handleCloseModal = () => {
+    setIsModalOpen(false);
+    setSelectedProduct(null);
+  };
+
   // Mock product data
   const products = [
     {
@@ -106,7 +121,7 @@ const ProductGrid = () => {
               className="animate-slide-up"
               style={{ animationDelay: `${index * 0.1}s` }}
             >
-              <ProductCard {...product} />
+              <ProductCard {...product} onOpenModal={handleOpenModal} />
             </div>
           ))}
         </div>
@@ -117,6 +132,13 @@ const ProductGrid = () => {
             Load More Products
           </Button>
         </div>
+
+        {/* Product Modal */}
+        <ProductModal
+          product={selectedProduct}
+          isOpen={isModalOpen}
+          onClose={handleCloseModal}
+        />
       </div>
     </section>
   );
