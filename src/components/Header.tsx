@@ -44,11 +44,11 @@ const Header = () => {
   };
 
   const categories = [
-    'New Arrivals',
-    'Limited Edition',
-    'Classic Cars',
-    'Tracks & Playsets',
-    'Collector\'s Edition'
+    { name: 'New Arrivals', path: '/new-arrivals' },
+    { name: 'Limited Edition', path: '/limited-edition' },
+    { name: 'Classic Cars', path: '/classic-cars' },
+    { name: 'Tracks & Playsets', path: '/tracks-playsets' },
+    { name: 'Collector\'s Edition', path: '/collectors-edition' }
   ];
 
   return (
@@ -167,12 +167,13 @@ const Header = () => {
         <div className="container mx-auto px-4 h-12 flex items-center">
           <nav className="flex items-center gap-8">
             {categories.map((category) => (
-              <button
-                key={category}
+              <Link
+                key={category.name}
+                to={category.path}
                 className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors hover:text-fire"
               >
-                {category}
-              </button>
+                {category.name}
+              </Link>
             ))}
           </nav>
         </div>
@@ -213,12 +214,13 @@ const Header = () => {
                 )
               )}
               {categories.map((category) => (
-                <button
-                  key={category}
+                <Link
+                  key={category.name}
+                  to={category.path}
                   className="block w-full text-left py-2 text-sm font-medium text-muted-foreground hover:text-primary"
                 >
-                  {category}
-                </button>
+                  {category.name}
+                </Link>
               ))}
             </nav>
           </div>
