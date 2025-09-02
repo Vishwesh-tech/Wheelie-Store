@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { useState } from "react";
+import { products } from "@/lib/products";
 import { Link, useNavigate } from "react-router-dom";
 import { useAuth } from "@/hooks/useAuth";
 import { useCart } from "@/contexts/CartContext";
@@ -18,6 +19,7 @@ import {
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [search, setSearch] = useState("");
   const { itemCount } = useCart();
   const { user, loading } = useAuth();
   const navigate = useNavigate();
@@ -45,11 +47,17 @@ const Header = () => {
 
   const categories = [
     { name: 'New Arrivals', path: '/new-arrivals' },
-    { name: 'Limited Edition', path: '/limited-edition' },
     { name: 'Classic Cars', path: '/classic-cars' },
     { name: 'Tracks & Playsets', path: '/tracks-playsets' },
     { name: 'Collector\'s Edition', path: '/collectors-edition' }
   ];
+
+  const handleSearch = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (search.trim()) {
+      navigate(`/search?query=${encodeURIComponent(search)}`);
+    }
+  };
 
   return (
     <header className="sticky top-0 z-50 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 border-b border-border shadow-sm">
@@ -58,10 +66,6 @@ const Header = () => {
         <div className="container mx-auto px-4 h-10 flex items-center justify-between text-sm">
           <div className="text-muted-foreground">
             Free shipping on orders over $50 | 24/7 Racing Support
-          </div>
-          <div className="flex items-center gap-4">
-            <span className="text-muted-foreground">Track Order</span>
-            <span className="text-muted-foreground">Help</span>
           </div>
         </div>
       </div>
@@ -79,21 +83,24 @@ const Header = () => {
         </div>
 
         {/* Search Bar - Desktop */}
-        <div className="hidden md:flex flex-1 max-w-2xl mx-8">
+        <form className="hidden md:flex flex-1 max-w-2xl mx-8" onSubmit={handleSearch}>
           <div className="relative w-full">
             <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground h-4 w-4" />
             <Input
               placeholder="Search for Hot Wheels cars, tracks, sets..."
               className="pl-10 pr-4 h-11 bg-muted/50 border-muted focus:border-primary transition-colors"
+              value={search}
+              onChange={e => setSearch(e.target.value)}
             />
             <Button 
               size="sm" 
               className="absolute right-1 top-1/2 transform -translate-y-1/2 btn-speed h-9"
+              type="submit"
             >
               Search
             </Button>
           </div>
-        </div>
+        </form>
 
         {/* Right Actions */}
         <div className="flex items-center gap-4">
@@ -184,13 +191,15 @@ const Header = () => {
         <div className="md:hidden border-t border-border bg-background">
           <div className="container mx-auto px-4 py-4 space-y-4">
             {/* Mobile Search */}
-            <div className="relative">
+            <form className="relative" onSubmit={handleSearch}>
               <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-muted-foreground h-4 w-4" />
               <Input
                 placeholder="Search Hot Wheels..."
                 className="pl-10 bg-muted/50"
+                value={search}
+                onChange={e => setSearch(e.target.value)}
               />
-            </div>
+            </form>
 
             {/* Mobile Navigation */}
             <nav className="space-y-2">

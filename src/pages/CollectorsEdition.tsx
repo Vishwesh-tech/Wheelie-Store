@@ -5,9 +5,17 @@ import ProductCard from '@/components/ProductCard';
 import ProductModal from '@/components/ProductModal';
 import { Button } from '@/components/ui/button';
 import { ArrowRight, Trophy } from 'lucide-react';
-import ferrariImage from '@/assets/product-ferrari.jpg';
-import lamboImage from '@/assets/product-lambo.jpg';
-import mclarenImage from '@/assets/product-mclaren.jpg';
+import ferrariImage from '@/assets/collector/collector1.jpg';
+import lamboImage from '@/assets/collector/collector2.jpg';
+import mclarenImage from '@/assets/collector/collector3.jpg';
+import collector4 from '@/assets/collector/collector4.png';
+import collector5 from '@/assets/collector/collector5.png';
+import collector6 from '@/assets/collector/collector6.png';
+import collector9 from '@/assets/collector/collector9.png';
+import collector10 from '@/assets/collector/collector10.png';
+import collector11 from '@/assets/collector/collector11.png';
+import collector12 from '@/assets/collector/collector12.png';
+import collector13 from '@/assets/collector/collector13.png';
 
 const CollectorsEdition = () => {
   const [selectedProduct, setSelectedProduct] = useState<any>(null);
@@ -63,10 +71,10 @@ const CollectorsEdition = () => {
     },
     {
       id: 504,
-      name: 'Bugatti Veyron Platinum Series',
+      name: 'Technic McLaren P1',
       price: 89.99,
       originalPrice: 99.99,
-      image: ferrariImage,
+      image: collector4,
       rating: 4.9,
       reviewCount: 167,
       isLimited: true,
@@ -78,7 +86,7 @@ const CollectorsEdition = () => {
       name: 'Koenigsegg Regera Signature',
       price: 78.99,
       originalPrice: 89.99,
-      image: lamboImage,
+      image: collector5,
       rating: 4.8,
       reviewCount: 156,
       isLimited: true,
@@ -90,11 +98,72 @@ const CollectorsEdition = () => {
       name: 'Pagani Zonda Cinque Masterpiece',
       price: 94.99,
       originalPrice: 109.99,
-      image: mclarenImage,
+      image: collector6,
       rating: 5.0,
       reviewCount: 278,
       isLimited: true,
       isNew: true,
+      category: "Collector's Edition"
+    },
+    
+    {
+      id: 505,
+      name: 'McLaren W1',
+      price: 78.99,
+      originalPrice: 89.99,
+      image: collector9,
+      rating: 4.8,
+      reviewCount: 156,
+      isLimited: true,
+      isNew: false,
+      category: "Collector's Edition"
+    },
+    {
+      id: 505,
+      name: 'Bugatti Chiron Super Sport',
+      price: 78.99,
+      originalPrice: 89.99,
+      image: collector10,
+      rating: 4.8,
+      reviewCount: 156,
+      isLimited: true,
+      isNew: false,
+      category: "Collector's Edition"
+    },
+    {
+      id: 505,
+      name: 'Lotus Evija SuperHunter Edition',
+      price: 78.99,
+      originalPrice: 89.99,
+      image: collector11,
+      rating: 4.8,
+      reviewCount: 156,
+      isLimited: true,
+      isNew: false,
+      category: "Collector's Edition"
+    },
+    {
+      id: 505,
+      name: 'Mercedes-Benz Vision Gran Turismo',
+      price: 78.99,
+      originalPrice: 89.99,
+      image: collector12,
+      rating: 4.8,
+      reviewCount: 156,
+      isLimited: true,
+      isNew: false,
+      category: "Collector's Edition"
+    },
+    {
+      id: 505,
+      name: 'Bugatti Bolide',
+      price: 78.99,
+      originalPrice: 89.99,
+      image: collector13,
+      rating: 4.8,
+      reviewCount: 156,
+      isLimited: true,
+      isNew: false,
       category: "Collector's Edition"
     }
   ];
@@ -103,22 +172,6 @@ const CollectorsEdition = () => {
     <>
       <Header />
       <main className="min-h-screen bg-background">
-        {/* Hero Section */}
-        <section className="py-16 bg-gradient-to-br from-background to-muted/20">
-          <div className="container mx-auto px-4">
-            <div className="text-center space-y-4">
-              <div className="flex justify-center mb-4">
-                <Trophy className="h-16 w-16 text-primary" />
-              </div>
-              <h1 className="text-4xl md:text-6xl font-racing font-bold text-gradient">
-                Collector's Edition
-              </h1>
-              <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-                The pinnacle of Hot Wheels craftsmanship. Ultra-premium models with exquisite detail, superior materials, and exclusive packaging for serious collectors.
-              </p>
-            </div>
-          </div>
-        </section>
 
         {/* Products Section */}
         <section className="py-16">

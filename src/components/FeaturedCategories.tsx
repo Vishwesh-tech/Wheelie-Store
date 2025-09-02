@@ -8,7 +8,7 @@ import limitedImage from '@/assets/category-limited.jpg';
 const FeaturedCategories = () => {
   const categories = [
     {
-      id: 1,
+      id: 'classic-cars',
       title: 'Classic Cars',
       description: 'Timeless Hot Wheels favorites',
       image: classicImage,
@@ -16,7 +16,7 @@ const FeaturedCategories = () => {
       color: 'from-primary to-primary-glow'
     },
     {
-      id: 2,
+      id: 'tracks-playsets',
       title: 'Tracks & Sets',
       description: 'Build epic racing adventures',
       image: tracksImage,
@@ -24,7 +24,7 @@ const FeaturedCategories = () => {
       color: 'from-secondary to-secondary-glow'
     },
     {
-      id: 3,
+      id: 'collectors-edition',
       title: 'Limited Edition',
       description: 'Rare collector\'s treasures',
       image: limitedImage,
@@ -72,20 +72,21 @@ const FeaturedCategories = () => {
 
                 {/* Content */}
                 <div className="p-6">
-                  <h3 className="text-xl font-racing font-bold mb-2 group-hover:text-fire transition-colors">
+                  <h3 className="text-xl font-racing font-bold mb-2">
                     {category.title}
                   </h3>
                   <p className="text-muted-foreground mb-4">
                     {category.description}
                   </p>
                   
-                  <Button 
-                    variant="ghost" 
-                    className="group/btn p-0 h-auto text-primary hover:text-accent font-semibold"
-                  >
-                    Shop Now
-                    <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover/btn:translate-x-1" />
-                  </Button>
+                    <Button
+                      variant="ghost"
+                      className="group/btn p-0 h-auto text-primary hover:bg-muted/60 hover:text-primary"
+                      onClick={() => window.location.href = `/${category.id}`}
+                    >
+                      Shop Now
+                      <ArrowRight className="ml-2 h-4 w-4" />
+                    </Button>
                 </div>
               </CardContent>
             </Card>

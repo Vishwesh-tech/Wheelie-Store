@@ -5,7 +5,12 @@ import ProductCard from '@/components/ProductCard';
 import ProductModal from '@/components/ProductModal';
 import { Button } from '@/components/ui/button';
 import { ArrowRight, CircuitBoard } from 'lucide-react';
-import categoryTracksImage from '@/assets/category-tracks.jpg';
+import set1 from '@/assets/set/set1.jpg';
+import set2 from '@/assets/set/set2.jpg';
+import set3 from '@/assets/set/set3.jpg';
+import set4 from '@/assets/set/set4.jpg';
+import set5 from '@/assets/set/set5.jpg';
+import set6 from '@/assets/set/set6.jpg';
 
 const TracksPlaysets = () => {
   const [selectedProduct, setSelectedProduct] = useState<any>(null);
@@ -28,7 +33,7 @@ const TracksPlaysets = () => {
       name: 'Ultimate Speedway Track Set',
       price: 89.99,
       originalPrice: 99.99,
-      image: categoryTracksImage,
+      image: set1,
       rating: 4.8,
       reviewCount: 267,
       isLimited: false,
@@ -39,7 +44,7 @@ const TracksPlaysets = () => {
       id: 402,
       name: 'Mega Loop Challenge Track',
       price: 65.99,
-      image: categoryTracksImage,
+      image: set2,
       rating: 4.6,
       reviewCount: 189,
       isLimited: false,
@@ -51,7 +56,7 @@ const TracksPlaysets = () => {
       name: 'Super Speed Blaster Set',
       price: 79.99,
       originalPrice: 89.99,
-      image: categoryTracksImage,
+      image: set3,
       rating: 4.7,
       reviewCount: 145,
       isLimited: false,
@@ -62,7 +67,7 @@ const TracksPlaysets = () => {
       id: 404,
       name: 'City Crash Course Playset',
       price: 54.99,
-      image: categoryTracksImage,
+      image: set4,
       rating: 4.5,
       reviewCount: 98,
       isLimited: false,
@@ -74,7 +79,7 @@ const TracksPlaysets = () => {
       name: 'Dragon Destroyer Track',
       price: 72.99,
       originalPrice: 79.99,
-      image: categoryTracksImage,
+      image: set5,
       rating: 4.8,
       reviewCount: 234,
       isLimited: true,
@@ -85,7 +90,7 @@ const TracksPlaysets = () => {
       id: 406,
       name: 'Turbo Boost Launch Set',
       price: 95.99,
-      image: categoryTracksImage,
+      image: set6,
       rating: 4.9,
       reviewCount: 312,
       isLimited: false,
@@ -98,22 +103,6 @@ const TracksPlaysets = () => {
     <>
       <Header />
       <main className="min-h-screen bg-background">
-        {/* Hero Section */}
-        <section className="py-16 bg-gradient-to-br from-background to-muted/20">
-          <div className="container mx-auto px-4">
-            <div className="text-center space-y-4">
-              <div className="flex justify-center mb-4">
-                <CircuitBoard className="h-16 w-16 text-primary" />
-              </div>
-              <h1 className="text-4xl md:text-6xl font-racing font-bold text-gradient">
-                Tracks & Playsets
-              </h1>
-              <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-                Build epic racing adventures with our premium track sets and playsets. Create the ultimate Hot Wheels racing experience at home.
-              </p>
-            </div>
-          </div>
-        </section>
 
         {/* Products Section */}
         <section className="py-16">

@@ -11,10 +11,10 @@ import Account from "./pages/Account";
 import Cart from "./pages/Cart";
 import ClassicCars from "./pages/ClassicCars";
 import NewArrivals from "./pages/NewArrivals";
-import LimitedEdition from "./pages/LimitedEdition";
 import TracksPlaysets from "./pages/TracksPlaysets";
 import CollectorsEdition from "./pages/CollectorsEdition";
 import NotFound from "./pages/NotFound";
+import SearchResults from "./pages/SearchResults";
 
 const queryClient = new QueryClient();
 
@@ -33,9 +33,9 @@ const App = () => (
               <Route path="/cart" element={<Cart />} />
               <Route path="/classic-cars" element={<ClassicCars />} />
               <Route path="/new-arrivals" element={<NewArrivals />} />
-              <Route path="/limited-edition" element={<LimitedEdition />} />
               <Route path="/tracks-playsets" element={<TracksPlaysets />} />
               <Route path="/collectors-edition" element={<CollectorsEdition />} />
+              <Route path="/search" element={<SearchResults />} />
               {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
               <Route path="*" element={<NotFound />} />
             </Routes>

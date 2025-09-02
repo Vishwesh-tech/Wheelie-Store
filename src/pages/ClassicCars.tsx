@@ -5,9 +5,19 @@ import ProductCard from '@/components/ProductCard';
 import ProductModal from '@/components/ProductModal';
 import { Button } from '@/components/ui/button';
 import { ArrowRight, Car } from 'lucide-react';
-import ferrariImage from '@/assets/product-ferrari.jpg';
-import lamboImage from '@/assets/product-lambo.jpg';
-import mclarenImage from '@/assets/product-mclaren.jpg';
+import vintage1 from '@/assets/vintage_cars/vintage1.jpg';
+import vintage2 from '@/assets/vintage_cars/vintage2.jpg';
+import vintage3 from '@/assets/vintage_cars/vintage3.jpg';
+import vintage4 from '@/assets/vintage_cars/vintage4.jpg';
+import vintage5 from '@/assets/vintage_cars/vintage5.png';
+import vintage6 from '@/assets/vintage_cars/vintage6.png';
+import vintage7 from '@/assets/vintage_cars/vintage7.png';
+import vintage8 from '@/assets/vintage_cars/vintage8.png';
+import vintage9 from '@/assets/vintage_cars/vintage9.png';
+import vintage10 from '@/assets/vintage_cars/vintage10.png';
+import vintage11 from '@/assets/vintage_cars/vintage11.png';
+import vintage12 from '@/assets/vintage_cars/vintage12.png';
+import vintage13 from '@/assets/vintage_cars/vintage13.png';
 
 const ClassicCars = () => {
   const [selectedProduct, setSelectedProduct] = useState<any>(null);
@@ -27,9 +37,9 @@ const ClassicCars = () => {
   const products = [
     {
       id: 101,
-      name: 'Lamborghini Countach Classic',
+      name: '1962 Chevrolet Gasser',
       price: 19.99,
-      image: lamboImage,
+      image: vintage1,
       rating: 4.6,
       reviewCount: 89,
       isLimited: false,
@@ -38,10 +48,10 @@ const ClassicCars = () => {
     },
     {
       id: 102,
-      name: 'Ferrari 250 GTO Vintage',
+      name: '57 Ford Thunderbird',
       price: 22.99,
       originalPrice: 27.99,
-      image: ferrariImage,
+      image: vintage2,
       rating: 4.7,
       reviewCount: 156,
       isLimited: false,
@@ -50,9 +60,9 @@ const ClassicCars = () => {
     },
     {
       id: 103,
-      name: 'Porsche 911 Turbo Classic',
+      name: 'Volkswagen Beetle Pro',
       price: 18.99,
-      image: mclarenImage,
+      image: vintage3,
       rating: 4.5,
       reviewCount: 78,
       isLimited: false,
@@ -64,7 +74,7 @@ const ClassicCars = () => {
       name: 'Mustang Shelby GT500 Heritage',
       price: 21.99,
       originalPrice: 25.99,
-      image: ferrariImage,
+      image: vintage4,
       rating: 4.8,
       reviewCount: 194,
       isLimited: false,
@@ -73,9 +83,9 @@ const ClassicCars = () => {
     },
     {
       id: 105,
-      name: 'Corvette Stingray Classic',
+      name: 'Redline Mongoose',
       price: 20.99,
-      image: lamboImage,
+      image: vintage5,
       rating: 4.4,
       reviewCount: 112,
       isLimited: false,
@@ -84,9 +94,86 @@ const ClassicCars = () => {
     },
     {
       id: 106,
-      name: 'Jaguar E-Type Vintage',
+      name: "Custom 68's Camaro",
       price: 23.99,
-      image: mclarenImage,
+      image: vintage6,
+      rating: 4.9,
+      reviewCount: 167,
+      isLimited: false,
+      isNew: false,
+      category: 'Classic Cars'
+    },
+    {
+      id: 106,
+      name: 'Chevrolet Bel Air',
+      price: 23.99,
+      image: vintage7,
+      rating: 4.9,
+      reviewCount: 167,
+      isLimited: false,
+      isNew: false,
+      category: 'Classic Cars'
+    },
+    {
+      id: 106,
+      name: 'Volkswagen Beetle',
+      price: 23.99,
+      image: vintage8,
+      rating: 4.9,
+      reviewCount: 167,
+      isLimited: false,
+      isNew: false,
+      category: 'Classic Cars'
+    },
+    {
+      id: 106,
+      name: '1967 Chevy Camaro',
+      price: 23.99,
+      image: vintage9,
+      rating: 4.9,
+      reviewCount: 167,
+      isLimited: false,
+      isNew: false,
+      category: 'Classic Cars'
+    },
+    {
+      id: 106,
+      name: 'C2 Chevrolet Corvette',
+      price: 23.99,
+      image: vintage10,
+      rating: 4.9,
+      reviewCount: 167,
+      isLimited: false,
+      isNew: false,
+      category: 'Classic Cars'
+    },
+    {
+      id: 106,
+      name: 'Volkswagen Beetle Type 1',
+      price: 23.99,
+      image: vintage11,
+      rating: 4.9,
+      reviewCount: 167,
+      isLimited: false,
+      isNew: false,
+      category: 'Classic Cars'
+    },
+    {
+      id: 106,
+      name: 'Ford Mustang',
+      price: 23.99,
+      image: vintage12,
+      rating: 4.9,
+      reviewCount: 167,
+      isLimited: false,
+      isNew: false,
+      category: 'Classic Cars'
+    },
+    {
+      id: 106,
+      name: '1948 Chevrolet Fleetmaster Coupe',
+      price: 23.99,
+      image: vintage13,
       rating: 4.9,
       reviewCount: 167,
       isLimited: false,
@@ -99,22 +186,6 @@ const ClassicCars = () => {
     <>
       <Header />
       <main className="min-h-screen bg-background">
-        {/* Hero Section */}
-        <section className="py-16 bg-gradient-to-br from-background to-muted/20">
-          <div className="container mx-auto px-4">
-            <div className="text-center space-y-4">
-              <div className="flex justify-center mb-4">
-                <Car className="h-16 w-16 text-primary" />
-              </div>
-              <h1 className="text-4xl md:text-6xl font-racing font-bold text-gradient">
-                Classic Cars
-              </h1>
-              <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-                Timeless automotive legends recreated in stunning detail. Discover the golden age of racing with our premium classic car collection.
-              </p>
-            </div>
-          </div>
-        </section>
 
         {/* Products Section */}
         <section className="py-16">

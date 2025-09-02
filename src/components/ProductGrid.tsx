@@ -3,9 +3,13 @@ import ProductCard from './ProductCard';
 import ProductModal from './ProductModal';
 import { Button } from '@/components/ui/button';
 import { ArrowRight } from 'lucide-react';
-import ferrariImage from '@/assets/product-ferrari.jpg';
-import lamboImage from '@/assets/product-lambo.jpg';
-import mclarenImage from '@/assets/product-mclaren.jpg';
+import ferrariImage from '@/assets/collector1.jpg';
+import lamboImage from '@/assets/collector/collector2.jpg';
+import mclarenImage from '@/assets/collector/collector3.jpg';
+import mclearenW1 from '@/assets/collector/collector7.png';
+import volkswagen from '@/assets/vintage_cars/vintage11.png';
+import set4 from '@/assets/set/set4.jpg';
+import NewArrivals from '@/pages/NewArrivals';
 
 const ProductGrid = () => {
   const [selectedProduct, setSelectedProduct] = useState<any>(null);
@@ -60,10 +64,10 @@ const ProductGrid = () => {
     },
     {
       id: 4,
-      name: 'Ferrari F40 Racing Edition',
+      name: 'McLaren W1',
       price: 24.99,
       originalPrice: 29.99,
-      image: ferrariImage,
+      image: mclearenW1,
       rating: 4.8,
       reviewCount: 127,
       isLimited: false,
@@ -72,9 +76,9 @@ const ProductGrid = () => {
     },
     {
       id: 5,
-      name: 'Lamborghini Countach Classic',
+      name: 'Volkswagen Beetle Type 1',
       price: 19.99,
-      image: lamboImage,
+      image: volkswagen,
       rating: 4.6,
       reviewCount: 89,
       isLimited: false,
@@ -83,14 +87,14 @@ const ProductGrid = () => {
     },
     {
       id: 6,
-      name: 'McLaren Speedtail Carbon',
+      name: 'City Crash Course Playset',
       price: 34.99,
-      image: mclarenImage,
+      image: set4,
       rating: 4.9,
       reviewCount: 203,
       isLimited: true,
       isNew: false,
-      category: 'Limited Edition'
+      category: 'New'
     }
   ];
 
@@ -128,9 +132,13 @@ const ProductGrid = () => {
 
         {/* Load More */}
         <div className="text-center mt-12">
-          <Button size="lg" className="btn-electric px-8">
+            <Button
+            size="lg"
+            className="btn-electric px-8"
+            onClick={() => window.location.href = '/new-arrivals'}
+            >
             Load More Products
-          </Button>
+            </Button>
         </div>
 
         {/* Product Modal */}
